@@ -1,0 +1,155 @@
+# ============================================================
+# Local testing stack — builds directly from your working tree
+# so you can verify changes before pushing.
+#
+# Usage:
+#   docker compose -f docker-compose.local.yml up --build
+#
+# First run takes ~5 min to build both images.
+# Subsequent runs rebuild only changed layers (much faster).
+#
+# Optional: set NEXT_PUBLIC_GOOGLE_CLIENT_ID in your shell to
+# test Google OAuth locally.
+# ============================================================
+
+services:
+  # ── Infrastructure ─────────────────────────────────────────
+
+  mongodb:
+    image: mongo:7.0
+    container_name: quraan-mongodb-local
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: quraan_quiz
+    volumes:
+      - mongodb_local:/data/db
+      - ./docker/mongodb/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - quraan-local
+
+  redis:
+    image: redis:7-alpine
+    container_name: quraan-redis-local
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass password
+    volumes:
+      - redis_local:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "password", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - quraan-local
+
+  # ── Seeder (one-shot: seeds roles + admin user) ────────────
+
+  api-seed:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: quraan-seed-local
+    restart: "no"
+    entrypoint: ["/sbin/tini", "--"]
+    command: ["node", "-r", "tsconfig-paths/register", "dist/seeder/seeder.js"]
+    environment:
+      TZ: Africa/Cairo
+      NODE_ENV: production
+      MONGODB_URI: mongodb://root:password@mongodb:27017/quraan_quiz?authSource=admin
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: password
+      JWT_SECRET: local-jwt-secret-change-me-min-32-chars-xxxx
+      JWT_REFRESH_SECRET: local-refresh-secret-change-me-min-32-chars
+      SEED_ADMIN_PHONE: "+201000000001"
+      SEED_ADMIN_PASSWORD: "Admin123!"
+      SEED_ADMIN_EMAIL: "admin@local.test"
+      SEED_ADMIN_NAME: "Local Admin"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - quraan-local
+
+  # ── API ────────────────────────────────────────────────────
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: quraan-api-local
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      TZ: Africa/Cairo
+      NODE_ENV: production
+      MONGODB_URI: mongodb://root:password@mongodb:27017/quraan_quiz?authSource=admin
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: password
+      CORS_ORIGINS: "http://localhost:3001"
+      JWT_SECRET: local-jwt-secret-change-me-min-32-chars-xxxx
+      JWT_REFRESH_SECRET: local-refresh-secret-change-me-min-32-chars
+      JWT_EXPIRES_IN: "15m"
+      JWT_REFRESH_EXPIRES_IN: "7d"
+      JWT_ISSUER: quraan-quiz
+      JWT_AUDIENCE: quraan-quiz-users
+      SWAGGER_ENABLED: "true"
+      LOG_LEVEL: debug
+      GOOGLE_CLIENT_ID: "${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}"
+      APP_URL: "http://localhost:3001"
+      MAIL_HOST: "${MAIL_HOST:-}"
+      MAIL_PORT: "${MAIL_PORT:-587}"
+      MAIL_USER: "${MAIL_USER:-}"
+      MAIL_PASS: "${MAIL_PASS:-}"
+      MAIL_FROM: "${MAIL_FROM:-noreply@localhost}"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api-seed:
+        condition: service_completed_successfully
+    networks:
+      - quraan-local
+
+  # ── Web ────────────────────────────────────────────────────
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        # NEXT_PUBLIC_* vars are baked into the client bundle at build time.
+        # The browser calls the API at localhost:3000, not the container name.
+        NEXT_PUBLIC_API_URL: "http://localhost:3000/api/v1"
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: "${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}"
+    container_name: quraan-web-local
+    restart: unless-stopped
+    environment:
+      TZ: Africa/Cairo
+      # Server-side (middleware) API URL — reachable via the compose network.
+      API_INTERNAL_URL: "http://api:3000/api/v1"
+    ports:
+      - "3001:3001"
+    depends_on:
+      - api
+    networks:
+      - quraan-local
+
+volumes:
+  mongodb_local:
+  redis_local:
+
+networks:
+  quraan-local:
+    driver: bridge

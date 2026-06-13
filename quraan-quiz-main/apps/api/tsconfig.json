@@ -1,0 +1,87 @@
+{
+  "compilerOptions": {
+    // ── Language & Output ──────────────────────────────────────────
+    // ES2021 target: covers Node.js 16+ features (logical assignment,
+    // Promise.any, String.replaceAll). Safe for any modern Node version.
+    "target": "ES2021",
+    "module": "commonjs",
+    "lib": ["ES2021"],
+
+    // Output directory for compiled JS. NestJS CLI uses this.
+    "outDir": "./dist",
+
+    // ── Strict Mode ───────────────────────────────────────────────
+    // Enables ALL strict checks. Catches bugs at compile time.
+    // Individual strict flags listed for documentation:
+    //   strictNullChecks — no implicit null/undefined
+    //   strictPropertyInitialization — class props must be initialized
+    //   noImplicitAny — no implicit 'any' types
+    //   strictBindCallApply — type-check bind/call/apply
+    //   strictFunctionTypes — strict function parameter types
+    "strict": true,
+
+    // ── Additional Safety Checks ──────────────────────────────────
+    // Catch common mistakes that 'strict' doesn't cover.
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // ── Module Resolution ─────────────────────────────────────────
+    // Node module resolution: follows node_modules lookup pattern.
+    // esModuleInterop: allows default imports from CJS modules
+    //   (e.g., `import helmet from 'helmet'` instead of `import * as helmet`)
+    // resolveJsonModule: allows importing .json files
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+
+    // ── Decorators ────────────────────────────────────────────────
+    // Required for NestJS (uses TypeScript decorators extensively).
+    // emitDecoratorMetadata: emits design:type metadata for DI
+    // experimentalDecorators: enables @Decorator() syntax
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+
+    // ── Source Maps ───────────────────────────────────────────────
+    // Generate source maps for debugging. Maps compiled JS back to
+    // TypeScript source in error stack traces and debuggers.
+    "sourceMap": true,
+    "declaration": true,
+
+    // ── Other ─────────────────────────────────────────────────────
+    // incremental: faster rebuilds by caching compilation state
+    // skipLibCheck: skip type checking of .d.ts files (faster builds,
+    //   avoids issues with conflicting type definitions in node_modules)
+    "incremental": true,
+    "skipLibCheck": true,
+
+    // ── Path Aliases ──────────────────────────────────────────────
+    // Maps @/ imports to src/ directories for clean imports.
+    // At compile time: TypeScript resolves these during type checking.
+    // At runtime: tsconfig-paths/register resolves them (configured
+    //   in nest-cli.json via the builder options).
+    //
+    // Usage:
+    //   import { BaseDto, ErrorCode } from '@/common';
+    //   import { configuration } from '@/config';
+    //   import { REDIS_CLIENT } from '@/database';
+    //   import { AuthModule } from '@/modules/auth';
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@/common": ["src/common"],
+      "@/common/*": ["src/common/*"],
+      "@/config": ["src/config"],
+      "@/config/*": ["src/config/*"],
+      "@/database": ["src/database"],
+      "@/database/*": ["src/database/*"],
+      "@/modules/*": ["src/modules/*"]
+    }
+  },
+
+  // Include only src/ files. Exclude test files and dist output.
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "test", "**/*.spec.ts"]
+}

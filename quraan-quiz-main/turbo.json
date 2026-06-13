@@ -1,0 +1,60 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "tui",
+  "globalEnv": [
+    "NODE_ENV",
+    "PORT",
+    "API_PREFIX",
+    "API_VERSION",
+    "PROJECT_NAME",
+    "VERSION",
+    "MONGODB_URI",
+    "MONGO_HOST",
+    "MONGO_PORT",
+    "MONGO_ROOT_USERNAME",
+    "MONGO_ROOT_PASSWORD",
+    "MONGO_DATABASE",
+    "DB_POOL_SIZE",
+    "DB_SERVER_TIMEOUT",
+    "DB_SOCKET_TIMEOUT",
+    "REDIS_HOST",
+    "REDIS_PORT",
+    "REDIS_PASSWORD",
+    "REDIS_DB",
+    "REDIS_KEY_PREFIX",
+    "JWT_SECRET",
+    "JWT_REFRESH_SECRET",
+    "JWT_EXPIRES_IN",
+    "JWT_REFRESH_EXPIRES_IN",
+    "JWT_ISSUER",
+    "JWT_AUDIENCE",
+    "DEMO_USER_EMAIL",
+    "DEMO_USER_PASSWORD",
+    "DEMO_USER_NAME",
+    "CORS_ORIGINS",
+    "RATE_LIMIT_TTL",
+    "RATE_LIMIT_MAX",
+    "LOG_LEVEL",
+    "LOG_FILE",
+    "SWAGGER_ENABLED",
+    "NEXT_PUBLIC_API_URL",
+    "API_URL"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "check-types": {
+      "dependsOn": ["^check-types"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

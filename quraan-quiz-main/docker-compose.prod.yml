@@ -1,0 +1,234 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: quraan-mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE}
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    networks:
+      - quraan-internal
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  redis:
+    image: redis:7-alpine
+    container_name: quraan-redis
+    restart: always
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD}", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - quraan-internal
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  api-seed:
+    image: ${DOCKER_REGISTRY}/quraan-api:${IMAGE_TAG:-latest}
+    container_name: quraan-api-seed
+    restart: "no"
+    environment:
+      TZ: Africa/Cairo
+      NODE_ENV: production
+      MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_DATABASE: ${MONGO_DATABASE}
+      MONGO_HOST: mongodb
+      MONGO_PORT: 27017
+      MONGODB_URI: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongodb:27017/${MONGO_DATABASE}?authSource=admin
+      DB_POOL_SIZE: ${DB_POOL_SIZE}
+      DB_SERVER_TIMEOUT: ${DB_SERVER_TIMEOUT}
+      DB_SOCKET_TIMEOUT: ${DB_SOCKET_TIMEOUT}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_DB: ${REDIS_DB}
+      REDIS_KEY_PREFIX: ${REDIS_KEY_PREFIX}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-15m}
+      JWT_REFRESH_EXPIRES_IN: ${JWT_REFRESH_EXPIRES_IN:-7d}
+      JWT_ISSUER: ${JWT_ISSUER:-app}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-app-users}
+      SEED_ADMIN_PHONE: ${SEED_ADMIN_PHONE}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD}
+      SEED_ADMIN_NAME: ${SEED_ADMIN_NAME:-Super Admin}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - quraan-internal
+    entrypoint: ["/sbin/tini", "--"]
+    command: ["node", "-r", "tsconfig-paths/register", "dist/seeder/seeder.js"]
+
+  api:
+    image: ${DOCKER_REGISTRY}/quraan-api:${IMAGE_TAG:-latest}
+    container_name: quraan-api
+    restart: always
+    environment:
+      TZ: Africa/Cairo
+      NODE_ENV: production
+      PORT: 3000
+      API_PREFIX: ${API_PREFIX:-api}
+      API_VERSION: ${API_VERSION:-v1}
+      PROJECT_NAME: ${PROJECT_NAME}
+      VERSION: ${VERSION}
+      MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_DATABASE: ${MONGO_DATABASE}
+      MONGO_HOST: mongodb
+      MONGO_PORT: 27017
+      DB_POOL_SIZE: ${DB_POOL_SIZE}
+      DB_SERVER_TIMEOUT: ${DB_SERVER_TIMEOUT}
+      DB_SOCKET_TIMEOUT: ${DB_SOCKET_TIMEOUT}
+      MONGODB_URI: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongodb:27017/${MONGO_DATABASE}?authSource=admin
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_DB: ${REDIS_DB}
+      REDIS_KEY_PREFIX: ${REDIS_KEY_PREFIX}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-15m}
+      JWT_REFRESH_EXPIRES_IN: ${JWT_REFRESH_EXPIRES_IN:-7d}
+      JWT_ISSUER: ${JWT_ISSUER:-app}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-app-users}
+      SEED_ADMIN_PHONE: ${SEED_ADMIN_PHONE}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD}
+      SEED_ADMIN_NAME: ${SEED_ADMIN_NAME:-Super Admin}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      RATE_LIMIT_TTL: ${RATE_LIMIT_TTL}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      LOG_FILE: ${LOG_FILE}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-true}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USER: ${MAIL_USER:-}
+      MAIL_PASS: ${MAIL_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-noreply@mizanalhofaz.com}
+      APP_URL: ${APP_URL:-https://mizanalhofaz.com}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api-seed:
+        condition: service_completed_successfully
+    networks:
+      - quraan-internal
+      - quraan-external
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  web:
+    image: ${DOCKER_REGISTRY}/quraan-web:${IMAGE_TAG:-latest}
+    container_name: quraan-web
+    restart: always
+    environment:
+      TZ: Africa/Cairo
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+      # Server-side (middleware) calls the API over the internal network,
+      # avoiding a public round-trip when refreshing sessions.
+      API_INTERNAL_URL: "http://api:3000/api/v1"
+    depends_on:
+      - api
+    networks:
+      - quraan-external
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3001"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  nginx:
+    image: nginx:alpine
+    container_name: quraan-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./docker/nginx/.htpasswd:/etc/nginx/.htpasswd:ro
+      - certbot_webroot:/var/www/certbot:ro
+      - certbot_certs:/etc/letsencrypt:ro
+    depends_on:
+      - api
+      - web
+    networks:
+      - quraan-external
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  certbot:
+    image: certbot/certbot
+    container_name: quraan-certbot
+    volumes:
+      - certbot_webroot:/var/www/certbot
+      - certbot_certs:/etc/letsencrypt
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+
+  mongo-backup:
+    image: mongo:7.0
+    container_name: quraan-mongo-backup
+    restart: always
+    volumes:
+      - /var/backups/mongo:/backups
+    networks:
+      - quraan-internal
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        while true; do
+          DATE=$$(date +%Y%m%d-%H%M%S)
+          echo "[backup] starting dump at $$DATE"
+          mongodump --uri="mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongodb:27017/?authSource=admin" --archive="/backups/dump-$$DATE.gz" --gzip \
+            && echo "[backup] dump-$$DATE.gz created" \
+            || echo "[backup] dump failed at $$DATE"
+          find /backups -name "dump-*.gz" -mtime +7 -delete
+          sleep 86400
+        done
+
+volumes:
+  mongodb_data:
+  mongodb_config:
+  redis_data:
+  certbot_webroot:
+  certbot_certs:
+
+networks:
+  quraan-internal:
+    driver: bridge
+    internal: true
+  quraan-external:
+    driver: bridge

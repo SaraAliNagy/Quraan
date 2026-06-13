@@ -1,0 +1,925 @@
+{
+  "meta": {
+    "title": "ميزان الحفاظ"
+  },
+  "brand": {
+    "name": "ميزان الحفاظ"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "dashboard": "لوحة التحكم",
+    "login": "تسجيل الدخول",
+    "signup": "إنشاء حساب",
+    "accountRole": "الدور",
+    "logout": "تسجيل الخروج",
+    "loggingOut": "جارٍ تسجيل الخروج...",
+    "sessionLoading": "جارٍ التحقق من الجلسة...",
+    "settings": "الإعدادات",
+    "takeQuiz": "ابدأ اختبارًا",
+    "myQuizzes": "اختباراتي",
+    "submissions": "التسليمات",
+    "analytics": "التحليلات",
+    "becomeOwner": "كن مالك مجموعة",
+    "myGroups": "مجموعاتي",
+    "groupSubmissions": "تسليمات المجموعة",
+    "groupApplications": "طلبات المجموعات",
+    "groupDashboard": "لوحة المجموعة",
+    "manageGroups": "إدارة المجموعات",
+    "groupWorkspace": "مساحة المجموعات"
+  },
+  "home": {
+    "eyebrow": "قالب مونوربو",
+    "title": "ابنِ بشكل أسرع مع مساحة عمل جاهزة للاستنساخ",
+    "subtitle": "بداية نظيفة لـ Next.js + NestJS مع حزم مشتركة ودعم تعدد اللغات وهيكل مصادقة.",
+    "primaryCta": "تسجيل الدخول",
+    "secondaryCta": "الانتقال إلى لوحة التحكم",
+    "card": {
+      "title": "نظرة عامة على القالب",
+      "description": "استبدل هذا المحتوى بقصة منتجك.",
+      "placeholder": "أضف لقطات شاشة أو خطوات تعريفية هنا."
+    },
+    "features": {
+      "auth": {
+        "title": "مصادقة جاهزة",
+        "body": "تدفق مصادقة يعتمد على JWT مع معالجة التحديث والوسيطات."
+      },
+      "i18n": {
+        "title": "تعدد اللغات وRTL",
+        "body": "مسارات AR/EN مع دعم RTL بشكل افتراضي."
+      },
+      "api": {
+        "title": "بداية للواجهة الخلفية",
+        "body": "واجهة NestJS مع Mongo وRedis والتحقق وSwagger."
+      }
+    }
+  },
+  "auth": {
+    "loginTitle": "مرحبًا بعودتك",
+    "loginSubtitle": "استخدم بيانات العرض التجريبية أو اربط مزود المصادقة الخاص بك.",
+    "signupTitle": "أنشئ حسابك",
+    "signupSubtitle": "انضم إلى مساحة عمل اختبار القرآن بحساب مستخدم نهائي جديد.",
+    "nameLabel": "الاسم الكامل",
+    "namePlaceholder": "اسمك الكامل",
+    "phoneLabel": "رقم الهاتف",
+    "phonePlaceholder": "+201234567890",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "you@example.com",
+    "identifierLabel": "البريد الإلكتروني أو رقم الهاتف",
+    "identifierPlaceholder": "البريد الإلكتروني أو رقم الهاتف",
+    "passwordLabel": "كلمة المرور",
+    "passwordPlaceholder": "كلمة المرور",
+    "confirmPasswordLabel": "تأكيد كلمة المرور",
+    "confirmPasswordPlaceholder": "أعد إدخال كلمة المرور",
+    "loginAction": "تسجيل الدخول",
+    "signupAction": "إنشاء الحساب",
+    "loading": "جارٍ تسجيل الدخول...",
+    "signupLoading": "جارٍ إنشاء الحساب...",
+    "loginError": "تعذر تسجيل الدخول. تحقق من بيانات الاعتماد.",
+    "signupError": "تعذر إنشاء الحساب. تحقق من البيانات ثم حاول مرة أخرى.",
+    "accountExists": "يوجد حساب مسجّل بهذا البريد الإلكتروني أو رقم الهاتف بالفعل. الرجاء تسجيل الدخول.",
+    "passwordMismatch": "كلمتا المرور غير متطابقتين.",
+    "noAccountPrompt": "ليس لديك حساب؟",
+    "haveAccountPrompt": "لديك حساب بالفعل؟",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "forgotPasswordTitle": "إعادة تعيين كلمة المرور",
+    "forgotPasswordSubtitle": "أدخل بريدك الإلكتروني وسنرسل إليك رابط إعادة التعيين.",
+    "forgotPasswordAction": "إرسال رابط إعادة التعيين",
+    "forgotPasswordLoading": "جارٍ الإرسال...",
+    "forgotPasswordSuccess": "تحقق من بريدك الإلكتروني — الرابط في طريقه إليك.",
+    "forgotPasswordError": "تعذر إرسال رابط إعادة التعيين. حاول مرة أخرى.",
+    "resetPasswordTitle": "اختر كلمة مرور جديدة",
+    "resetPasswordSubtitle": "أدخل كلمة المرور الجديدة وأكّدها أدناه.",
+    "newPasswordLabel": "كلمة المرور الجديدة",
+    "newPasswordPlaceholder": "8 أحرف على الأقل",
+    "confirmNewPasswordLabel": "تأكيد كلمة المرور الجديدة",
+    "resetPasswordAction": "إعادة تعيين كلمة المرور",
+    "resetPasswordLoading": "جارٍ التحديث...",
+    "resetPasswordSuccess": "تم تحديث كلمة المرور! يمكنك الآن تسجيل الدخول.",
+    "resetPasswordError": "هذا الرابط غير صالح أو منتهي الصلاحية. اطلب رابطاً جديداً.",
+    "rateLimited": "محاولات كثيرة جداً. يرجى الانتظار {minutes} دقيقة قبل المحاولة مجدداً.",
+    "backToLogin": "العودة إلى تسجيل الدخول",
+    "orContinueWith": "أو تابع باستخدام",
+    "googleSignIn": "المتابعة عبر Google",
+    "googleError": "فشل تسجيل الدخول عبر Google. حاول مرة أخرى."
+  },
+  "theme": {
+    "toggleTheme": "تبديل المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "subtitle": "منطقة محمية للمستخدمين المسجلين.",
+    "card": {
+      "title": "الخطوات التالية",
+      "body": "استبدل هذه البطاقة بوحداتك أو مؤشراتك أو التنقل الخاص بك."
+    },
+    "iamCard": {
+      "title": "مساحة عمل إدارة الصلاحيات",
+      "body": "أدر المستخدمين والأدوار والصلاحيات من مكان واحد.",
+      "action": "فتح إدارة الصلاحيات"
+    },
+    "questionBankCard": {
+      "title": "بنك الأسئلة",
+      "body": "أدر الأسئلة وأنواعها والفلاتر المرتبطة بالقرآن من مكان واحد.",
+      "action": "فتح بنك الأسئلة"
+    }
+  },
+  "iam": {
+    "title": "إدارة الهوية والصلاحيات",
+    "subtitle": "إدارة المستخدمين والأدوار والصلاحيات.",
+    "noAccess": "ليست لديك صلاحية لعرض بيانات إدارة الصلاحيات.",
+    "loading": "جارٍ تحميل البيانات...",
+    "empty": "لا توجد سجلات.",
+    "searchPlaceholder": "ابحث بكلمة مفتاحية",
+    "tabs": {
+      "users": "المستخدمون",
+      "roles": "الأدوار",
+      "capabilities": "الصلاحيات",
+      "groups": "المجموعات"
+    },
+    "actions": {
+      "create": "إنشاء",
+      "edit": "تعديل",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ...",
+      "delete": "حذف",
+      "deleting": "جارٍ الحذف...",
+      "restore": "استعادة",
+      "resetPassword": "إعادة تعيين كلمة المرور",
+      "cancel": "إلغاء"
+    },
+    "pagination": {
+      "page": "الصفحة",
+      "previous": "السابق",
+      "next": "التالي"
+    },
+    "errors": {
+      "load": "تعذر تحميل البيانات.",
+      "save": "تعذر حفظ التغييرات.",
+      "delete": "تعذر حذف السجل.",
+      "restore": "تعذر استعادة المستخدم."
+    },
+    "users": {
+      "title": "المستخدمون",
+      "subtitle": "إدارة مستخدمي النظام وتعيينات الأدوار الخاصة بهم.",
+      "createAction": "إنشاء مستخدم",
+      "createTitle": "إنشاء مستخدم",
+      "createDescription": "أدخل بيانات المستخدم وحدد الدور.",
+      "editTitle": "تعديل مستخدم",
+      "editDescription": "حدث ملف المستخدم والدور والحالة.",
+      "deleteTitle": "حذف مستخدم",
+      "deleteDescription": "هل أنت متأكد أنك تريد حذف",
+      "resetPasswordTitle": "إعادة تعيين كلمة المرور",
+      "resetPasswordDescription": "تعيين كلمة مرور جديدة لـ",
+      "resetPasswordPlaceholder": "كلمة المرور الجديدة",
+      "passwordPolicy": "6 أحرف على الأقل — يجب أن تحتوي على حرف ورقم واحد على الأقل.",
+      "recentlyDeletedTitle": "المستخدمون المحذوفون مؤخرًا",
+      "recentlyDeletedBody": "يمكنك استعادة المستخدمين المحذوفين مؤخرًا بسرعة.",
+      "confirmDelete": "هل أنت متأكد أنك تريد حذف هذا المستخدم؟",
+      "columns": {
+        "name": "الاسم",
+        "phone": "الهاتف",
+        "email": "البريد الإلكتروني",
+        "country": "الدولة",
+        "role": "الدور",
+        "status": "الحالة",
+        "actions": "الإجراءات"
+      },
+      "status": {
+        "active": "نشط",
+        "inactive": "غير نشط"
+      },
+      "filters": {
+        "allRoles": "كل الأدوار",
+        "allStatuses": "كل الحالات",
+        "countryPlaceholder": "الدولة (مثل EG)"
+      },
+      "form": {
+        "name": "الاسم",
+        "phone": "الهاتف",
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور",
+        "newPassword": "كلمة المرور الجديدة",
+        "role": "الدور",
+        "phoneRequired": "رقم الهاتف مطلوب.",
+        "rolePlaceholder": "اختر دورًا",
+        "isActive": "حساب نشط",
+        "city": "المدينة",
+        "district": "الحي",
+        "street": "الشارع",
+        "building": "المبنى",
+        "floor": "الطابق",
+        "apartment": "الشقة",
+        "landmark": "علامة مميزة"
+      }
+    },
+    "roles": {
+      "title": "الأدوار",
+      "subtitle": "إنشاء وصيانة الصلاحيات المعتمدة على الأدوار.",
+      "createAction": "إنشاء دور",
+      "createTitle": "إنشاء دور",
+      "createDescription": "حدد هوية الدور والصلاحيات الممنوحة.",
+      "editTitle": "تعديل دور",
+      "editDescription": "حدث تفاصيل الدور والصلاحيات.",
+      "confirmDelete": "هل أنت متأكد أنك تريد حذف هذا الدور؟",
+      "columns": {
+        "name": "الاسم",
+        "slug": "المعرف",
+        "capabilities": "الصلاحيات",
+        "removable": "قابل للحذف",
+        "actions": "الإجراءات"
+      },
+      "removable": {
+        "yes": "نعم",
+        "no": "لا"
+      },
+      "form": {
+        "name": "الاسم",
+        "slug": "المعرف",
+        "description": "الوصف",
+        "capabilities": "الصلاحيات"
+      }
+    },
+    "capabilities": {
+      "title": "الصلاحيات",
+      "subtitle": "مراجعة وصيانة تعريفات الصلاحيات.",
+      "editTitle": "تعديل صلاحية",
+      "editDescription": "حدث تفاصيل الصلاحية المحددة.",
+      "confirmDelete": "هل أنت متأكد أنك تريد حذف هذه الصلاحية؟",
+      "columns": {
+        "name": "الاسم",
+        "slug": "المعرف",
+        "removable": "قابل للحذف",
+        "actions": "الإجراءات"
+      },
+      "removable": {
+        "yes": "نعم",
+        "no": "لا"
+      },
+      "form": {
+        "name": "الاسم",
+        "slug": "المعرف",
+        "description": "الوصف"
+      }
+    },
+    "groups": {
+      "title": "المجموعات",
+      "subtitle": "عرض وإدارة جميع المجموعات عبر المالكين.",
+      "columns": {
+        "name": "الاسم",
+        "owner": "المالك",
+        "members": "الأعضاء",
+        "pending": "معلّق",
+        "created": "تاريخ الإنشاء",
+        "actions": "إجراءات"
+      },
+      "confirmDelete": "حذف هذه المجموعة؟ ستتم إزالة الأعضاء والطلبات المعلّقة."
+    }
+  },
+  "questionBank": {
+    "title": "بنك الأسئلة",
+    "subtitle": "إدارة أنواع الأسئلة والأسئلة الثنائية اللغة مع فلاتر مبنية على مرجع القرآن.",
+    "noAccess": "ليست لديك صلاحية لعرض بيانات بنك الأسئلة.",
+    "loading": "جارٍ تحميل البيانات...",
+    "empty": "لا توجد سجلات.",
+    "searchPlaceholder": "ابحث بكلمة مفتاحية",
+    "tabs": {
+      "questions": "الأسئلة",
+      "questionTypes": "فئات الأسئلة"
+    },
+    "errors": {
+      "completeChain": "أكمل اختيار نوع السؤال والمستوى ومرجع القرآن أولًا.",
+      "bilingualRequired": "جميع الحقول النصية يجب أن تحتوي على العربية والإنجليزية.",
+      "selectSurahAndQuarter": "اختر السورة ثم الربع التابع لها.",
+      "selectSurahOrPart": "اختر جزءًا أو سورة على الأقل.",
+      "yesNoNeedsAnswer": "اختر نعم أو لا كإجابة صحيحة.",
+      "multiChoiceNeedsTwoCorrect": "حدد إجابتين صحيحتين على الأقل.",
+      "multiChoiceOptionsRange": "أسئلة الاختيار المتعدد تتطلب من 2 إلى 6 خيارات.",
+      "singleChoiceOptionsRange": "أسئلة الاختيار الواحد تتطلب من 2 إلى 4 خيارات.",
+      "singleChoiceNeedsAnswer": "اختر الإجابة الصحيحة من الخيارات."
+    },
+    "questionTypes": {
+      "title": "فئات الأسئلة",
+      "subtitle": "إدارة تسميات فئات الأسئلة المستخدمة في بنك الأسئلة.",
+      "createAction": "إنشاء فئة سؤال",
+      "createTitle": "إنشاء فئة سؤال",
+      "createDescription": "أدخل الاسم العربي والإنجليزي لفئة السؤال الجديدة.",
+      "editTitle": "تعديل فئة السؤال",
+      "editDescription": "حدّث الاسم العربي والإنجليزي لفئة السؤال.",
+      "confirmDelete": "هل أنت متأكد أنك تريد حذف فئة السؤال هذه؟",
+      "columns": {
+        "arabicName": "الاسم بالعربية",
+        "englishName": "الاسم بالإنجليزية",
+        "actions": "الإجراءات"
+      },
+      "form": {
+        "arabicName": "الاسم بالعربية",
+        "englishName": "الاسم بالإنجليزية"
+      }
+    },
+    "questions": {
+      "title": "الأسئلة",
+      "subtitle": "إنشاء الأسئلة وتعديلها وتصفيتها وحذفها منطقيًا واستعادتها.",
+      "totalCount": "{count} سؤال مطابق للفلاتر الحالية",
+      "createAction": "إنشاء سؤال",
+      "createTitle": "إنشاء سؤال",
+      "createDescription": "اختر نوع السؤال ومرجع القرآن ثم أدخل محتوى السؤال والخيارات باللغتين.",
+      "editTitle": "تعديل سؤال",
+      "editDescription": "حدّث بيانات السؤال ومحتواه وخياراته والإجابة الصحيحة.",
+      "deletedTitle": "الأسئلة المحذوفة",
+      "deletedBody": "يمكنك استعادة الأسئلة المحذوفة من هنا.",
+      "confirmDelete": "هل أنت متأكد أنك تريد حذف هذا السؤال؟",
+      "system": "النظام",
+      "export": "تصدير CSV",
+      "exporting": "جارٍ التصدير...",
+      "import": "استيراد CSV",
+      "downloadTemplate": "تنزيل القالب",
+      "importTitle": "استيراد الأسئلة",
+      "importDescription": "ارفع ملف CSV (استخدم القالب). كل صف يصبح سؤالًا جديدًا، وتُعرض الصفوف غير الصالحة بالأسفل.",
+      "importSelectFile": "اختر ملف CSV",
+      "importSubmit": "استيراد",
+      "importing": "جارٍ الاستيراد...",
+      "importNoRows": "لا توجد صفوف في الملف.",
+      "importResult": "نجحت {created}، فشلت {failed}.",
+      "importRowError": "الصف {row}: {error}",
+      "columns": {
+        "serialNumber": "الرقم",
+        "questionType": "فئة السؤال",
+        "level": "المستوى",
+        "format": "نوع السؤال",
+        "reference": "المرجع",
+        "question": "السؤال",
+        "correctAnswer": "الإجابة الصحيحة",
+        "createdAt": "تاريخ الإنشاء",
+        "createdBy": "أُنشئ بواسطة",
+        "actions": "الإجراءات"
+      },
+      "levels": {
+        "easy": "سهل",
+        "medium": "متوسط",
+        "hard": "صعب"
+      },
+      "filters": {
+        "allQuestionTypes": "كل الفئات",
+        "allFormats": "كل أنواع الأسئلة",
+        "allLevels": "كل المستويات",
+        "allParts": "كل الأجزاء",
+        "allHizbs": "كل الأحزاب",
+        "allQuarters": "كل الأرباع",
+        "allSurahs": "كل السور"
+      },
+      "form": {
+        "questionType": "فئة السؤال",
+        "questionTypePlaceholder": "اختر فئة السؤال",
+        "level": "المستوى",
+        "levelPlaceholder": "اختر المستوى",
+        "format": "نوع السؤال",
+        "formatPlaceholder": "اختر نوع السؤال",
+        "formats": {
+          "yes_no": "نعم / لا",
+          "single_choice": "اختيار من متعدد (2-4 خيارات)",
+          "multi_choice": "اختيار متعدد (2-6 خيارات)"
+        },
+        "part": "الجزء",
+        "partPlaceholder": "اختر الجزء",
+        "hizb": "الحزب",
+        "hizbPlaceholder": "اختر الحزب",
+        "quarter": "الربع",
+        "quarterPlaceholder": "اختر الربع",
+        "surah": "السورة",
+        "surahPlaceholder": "اختر السورة",
+        "selectionHelp": "ابدأ من أي حقل — الجزء أو الحزب أو الربع أو السورة. ستُحدَّث بقية الحقول تلقائيًا، ويُملأ الحقل تلقائيًا إذا كان له خيار واحد فقط.",
+        "serialNumber": "الرقم التسلسلي",
+        "questionArabic": "نص السؤال بالعربية",
+        "questionEnglish": "نص السؤال بالإنجليزية",
+        "optionArabic": "الخيار بالعربية",
+        "optionEnglish": "الخيار بالإنجليزية",
+        "correctAnswer": "الإجابة الصحيحة",
+        "correctAnswerPlaceholder": "اختر الخيار الصحيح",
+        "correctAnswerYesNo": "الإجابة الصحيحة (الجملة...)",
+        "correctAnswerMulti": "الإجابات الصحيحة (حدّد كل ما ينطبق)",
+        "yes": "نعم",
+        "no": "لا",
+        "addOption": "إضافة خيار",
+        "removeOption": "حذف",
+        "optionNumber": "الخيار {number}",
+        "answersLabel": "الإجابة"
+      }
+    }
+  },
+  "settings": {
+    "title": "الإعدادات العامة",
+    "subtitle": "تحكم في الخيارات العامة التي تؤثر على تجربة المستخدم النهائي.",
+    "noAccess": "ليست لديك صلاحية لعرض الإعدادات العامة.",
+    "loading": "جارٍ تحميل الإعدادات...",
+    "loadError": "تعذر تحميل الإعدادات.",
+    "saveSuccess": "تم حفظ الإعدادات.",
+    "saveError": "تعذر حفظ الإعدادات.",
+    "save": "حفظ التغييرات",
+    "saving": "جارٍ الحفظ...",
+    "quizExperience": {
+      "title": "تجربة الاختبار",
+      "description": "تحكم في طريقة عرض الأسئلة للمستخدم أثناء الاختبار."
+    },
+    "questionTime": {
+      "label": "وقت كل سؤال (بالثواني)",
+      "helper": "اضبط على 0 لإلغاء المؤقت. الحد الأقصى 300 ثانية."
+    },
+    "allowGoBack": {
+      "label": "السماح بالرجوع إلى الأسئلة السابقة",
+      "description": "عند التفعيل يستطيع المستخدم العودة لتغيير إجاباته السابقة."
+    },
+    "filtersSection": {
+      "title": "الفلاتر المسموح بها للاختبار",
+      "description": "حدد الفلاتر التي ستظهر للمستخدم النهائي عند بدء الاختبار.",
+      "toggleAllLabel": "تفعيل كل الفلاتر"
+    },
+    "filters": {
+      "questionType": {
+        "label": "نوع السؤال",
+        "description": "الفلترة حسب الموضوع (تفسير، تجويد، إلخ)."
+      },
+      "level": {
+        "label": "المستوى",
+        "description": "الفلترة حسب مستوى الصعوبة."
+      },
+      "part": {
+        "label": "الجزء",
+        "description": "الفلترة حسب جزء القرآن."
+      },
+      "hizb": {
+        "label": "الحزب",
+        "description": "الفلترة حسب الحزب."
+      },
+      "quarter": {
+        "label": "الربع",
+        "description": "الفلترة حسب ربع الحزب."
+      },
+      "surah": {
+        "label": "السورة",
+        "description": "الفلترة حسب السورة."
+      }
+    },
+    "quizSection": {
+      "title": "إعدادات الاختبار",
+      "description": "إعداد قيم الاختبار الافتراضية والتحكم في طريقة عرض الأسئلة للمستخدم."
+    },
+    "questionCount": {
+      "label": "عدد الأسئلة في كل اختبار",
+      "helper": "النطاق المسموح به: {min} – {max}."
+    },
+    "groupSection": {
+      "title": "إعدادات المجموعات",
+      "description": "الحدود المطبّقة على المجموعات والمالكين والأعضاء."
+    },
+    "maxMembersPerGroup": {
+      "label": "الحد الأقصى للأعضاء في المجموعة",
+      "helper": "أقصى عدد للأعضاء النشطين في مجموعة واحدة ({min}-{max})."
+    },
+    "maxGroupsPerOwner": {
+      "label": "الحد الأقصى للمجموعات لكل مالك",
+      "helper": "أقصى عدد للمجموعات التي يمكن لمالك واحد إنشاؤها ({min}-{max})."
+    },
+    "maxGroupsPerEndUser": {
+      "label": "الحد الأقصى للمجموعات لكل مستخدم",
+      "helper": "أقصى عدد للمجموعات التي يمكن لمستخدم واحد الانضمام إليها ({min}-{max})."
+    }
+  },
+  "quiz": {
+    "filtersPage": {
+      "title": "اختر إعدادات اختبارك",
+      "subtitle": "اختر السور والأجزاء والمواضيع التي تريد التدرب عليها. اترك أي قسم فارغًا لتشمل كل القيم.",
+      "previewLabel": "عدد الأسئلة المطابقة",
+      "previewLoading": "جارٍ الحساب...",
+      "previewZero": "لا توجد أسئلة تطابق هذه الفلاتر.",
+      "previewWarning": "تطابقت {count} أسئلة فقط — سيكون اختبارك أقصر من المعتاد.",
+      "startAction": "ابدأ الاختبار",
+      "starting": "جارٍ البدء...",
+      "resumeBanner": "لديك اختبار قيد التنفيذ.",
+      "resumeAction": "متابعة",
+      "discardAction": "ابدأ من جديد",
+      "groups": {
+        "questionType": "المواضيع",
+        "level": "الصعوبة",
+        "part": "الأجزاء",
+        "hizb": "الأحزاب",
+        "quarter": "الأرباع",
+        "surah": "السور"
+      },
+      "levels": {
+        "easy": "سهل",
+        "medium": "متوسط",
+        "hard": "صعب"
+      },
+      "selected": "{count} مختار",
+      "clear": "مسح",
+      "selectAll": "تحديد الكل",
+      "loadError": "تعذر تحميل إعدادات الاختبار.",
+      "startError": "تعذر بدء الاختبار."
+    },
+    "play": {
+      "loading": "جارٍ تحميل الاختبار...",
+      "loadError": "تعذر تحميل هذه المحاولة.",
+      "questionPosition": "السؤال {current} من {total}",
+      "page": "الصفحة {current} من {total}",
+      "previous": "السابق",
+      "next": "التالي",
+      "submit": "تسليم",
+      "submitting": "جارٍ التسليم...",
+      "yes": "نعم",
+      "no": "لا",
+      "saveError": "تعذر حفظ إجابتك."
+    },
+    "submitConfirm": {
+      "title": "هل تريد تسليم اختبارك؟",
+      "description": "بعد التسليم سيتم تقييم إجاباتك ويمكنك مراجعة النتيجة.",
+      "unanswered": "لا يزال لديك {count} أسئلة بدون إجابة.",
+      "confirm": "تسليم",
+      "cancel": "إلغاء"
+    },
+    "authPrompt": {
+      "signupTitle": "احفظ نتيجتك",
+      "signupSubtitle": "أنشئ حسابًا سريعًا لعرض الاختبار ومراجعته لاحقًا.",
+      "loginTitle": "أهلًا بعودتك",
+      "loginSubtitle": "سجّل الدخول لتسجيل هذا الاختبار في حسابك.",
+      "switchToLogin": "لديك حساب بالفعل؟ سجّل الدخول",
+      "switchToSignup": "جديد هنا؟ أنشئ حسابًا",
+      "phoneTaken": "هذا الرقم مسجّل بالفعل. الرجاء تسجيل الدخول.",
+      "accountExists": "هذا البريد الإلكتروني أو رقم الهاتف مسجّل بالفعل. الرجاء تسجيل الدخول.",
+      "loginFailed": "تعذر تسجيل الدخول بهذه البيانات.",
+      "registerFailed": "تعذر إنشاء الحساب.",
+      "submitting": "جارٍ التسليم..."
+    },
+    "result": {
+      "title": "نتيجة الاختبار",
+      "scoreLabel": "الدرجة",
+      "percentageLabel": "النسبة",
+      "correctTag": "إجابة صحيحة",
+      "incorrectTag": "إجابة خاطئة",
+      "unansweredTag": "بدون إجابة",
+      "yourAnswer": "إجابتك",
+      "correctAnswer": "الإجابة الصحيحة",
+      "noAnswer": "لم تُسجل إجابة",
+      "correctOptionMark": "صحيح",
+      "yourPickMark": "اختيارك",
+      "viewMyQuizzes": "عرض اختباراتي",
+      "takeAnother": "ابدأ اختبارًا آخر",
+      "saveResult": "حفظ نتيجتي",
+      "saveDialog": {
+        "title": "احفظ نتيجتك",
+        "description": "أنشئ حسابًا مجانيًا أو سجّل الدخول لحفظ نتيجة هذا الاختبار في ملفك الشخصي وتتبع تقدمك.",
+        "loginOrRegister": "تسجيل الدخول أو إنشاء حساب",
+        "skip": "المتابعة بدون حفظ"
+      }
+    }
+  },
+  "myQuizzes": {
+    "title": "اختباراتي",
+    "subtitle": "راجع كل اختبار قمت بتسليمه.",
+    "empty": "لم تقم بأي اختبار بعد.",
+    "takeOne": "ابدأ اختبارك الأول",
+    "loading": "جارٍ تحميل اختباراتك...",
+    "loadError": "تعذر تحميل اختباراتك.",
+    "columns": {
+      "date": "التاريخ",
+      "score": "الدرجة",
+      "percentage": "النسبة",
+      "filters": "الفلاتر",
+      "actions": "الإجراءات"
+    },
+    "view": "عرض",
+    "scoreFormat": "{score} / {total}"
+  },
+  "submissions": {
+    "title": "التسليمات",
+    "subtitle": "راجع كل التسليمات لجميع المستخدمين.",
+    "noAccess": "ليست لديك صلاحية لعرض التسليمات.",
+    "loading": "جارٍ تحميل التسليمات...",
+    "loadError": "تعذر تحميل التسليمات.",
+    "empty": "لا توجد تسليمات تطابق الفلاتر.",
+    "filters": {
+      "userSearchLabel": "البحث عن مستخدم",
+      "userSearchPlaceholder": "الاسم أو الهاتف",
+      "dateFromLabel": "من",
+      "dateToLabel": "إلى",
+      "minPercentageLabel": "حد أدنى للنسبة",
+      "maxPercentageLabel": "حد أعلى للنسبة",
+      "clear": "إعادة تعيين"
+    },
+    "columns": {
+      "user": "المستخدم",
+      "date": "التاريخ",
+      "filters": "الفلاتر",
+      "score": "الدرجة",
+      "percentage": "%",
+      "actions": "الإجراءات"
+    },
+    "view": "عرض",
+    "anonymous": "مستخدم غير معروف",
+    "scoreFormat": "{score} / {total}",
+    "selectAll": "تحديد الكل",
+    "selected": "{count} محدد",
+    "export": "تصدير المحدد"
+  },
+  "footer": {
+    "privacy": "سياسة الخصوصية",
+    "terms": "شروط الخدمة",
+    "tagline": "قالب لفرق المنتجات",
+    "rights": "(c) {year} ميزان الحفاظ. جميع الحقوق محفوظة."
+  },
+  "common": {
+    "optional": "اختياري"
+  },
+  "analytics": {
+    "title": "التحليلات",
+    "overview": {
+      "title": "نظرة عامة",
+      "totalUsers": "إجمالي المستخدمين",
+      "activeUsers": "المستخدمون النشطون",
+      "newToday": "جدد اليوم",
+      "newThisWeek": "جدد هذا الأسبوع",
+      "totalSubmissions": "إجمالي التقديمات",
+      "submissionsToday": "اليوم",
+      "submissionsThisWeek": "هذا الأسبوع",
+      "avgScore": "متوسط الدرجات",
+      "passRate": "معدل النجاح",
+      "totalQuestions": "إجمالي الأسئلة",
+      "dailyLogins": "نشاط تسجيل الدخول (آخر 30 يوماً)",
+      "dailyVisits": "زيارات الموقع (آخر 30 يوماً)",
+      "visits": "الزيارات",
+      "usersByCountry": "المستخدمون المسجلون حسب الدولة",
+      "visitsByCountry": "أعلى الزيارات حسب الدولة (30 يوماً)",
+      "newUsersThisWeek": "مستخدمون جدد هذا الأسبوع",
+      "week": "الأسبوع",
+      "logins": "تسجيلات الدخول",
+      "dailyQuestions": "أسئلة جديدة (آخر 30 يوماً)",
+      "questions": "أسئلة"
+    },
+    "submissions": {
+      "title": "التقديمات",
+      "dailyTrend": "التقديمات اليومية (30 يوماً)",
+      "scoreDistribution": "توزيع الدرجات",
+      "topUsers": "أكثر المستخدمين تقديماً",
+      "count": "العدد",
+      "avgScore": "متوسط الدرجة",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "country": "الدولة",
+      "submissions": "التقديمات"
+    },
+    "users": {
+      "title": "المستخدمون",
+      "dailyRegistrations": "مستخدمون جدد يومياً (30 يوماً)",
+      "topCountries": "أعلى الدول",
+      "authMethods": "طرق المصادقة",
+      "authMethodsDaily": "طرق المصادقة (30 يوماً)",
+      "noRegistrations": "لا تسجيلات في هذه الفترة",
+      "activeVsInactive": "النشطون مقابل غير النشطين",
+      "roleDistribution": "توزيع الأدوار",
+      "google": "جوجل",
+      "credentials": "بريد إلكتروني / كلمة مرور",
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "questions": {
+      "title": "الأسئلة",
+      "byLevel": "حسب المستوى",
+      "byFormat": "حسب نوع السؤال",
+      "byQuestionType": "حسب فئة السؤال",
+      "byPart": "حسب الجزء",
+      "bySurah": "حسب السورة",
+      "count": "العدد",
+      "topCreators": "أكثر المستخدمين إنشاءً للأسئلة",
+      "questionsCreated": "الأسئلة",
+      "dailyQuestionsTitle": "أسئلة جديدة يومياً (آخر 90 يوماً)"
+    },
+    "groups": {
+      "title": "المجموعات",
+      "totalGroups": "إجمالي المجموعات",
+      "activeMembers": "العضويات النشطة",
+      "pendingRequests": "الطلبات المعلّقة",
+      "owners": "مالكو المجموعات",
+      "avgMembers": "متوسط الأعضاء / مجموعة",
+      "dailyGroups": "المجموعات المُنشأة (آخر 30 يومًا)",
+      "membershipStatus": "العضويات حسب الحالة",
+      "active": "نشط",
+      "pending": "معلّق",
+      "topGroups": "أكثر المجموعات أعضاءً",
+      "membersDistribution": "الأعضاء لكل مجموعة",
+      "applications": "طلبات المالكين حسب الحالة",
+      "approved": "مقبول",
+      "rejected": "مرفوض",
+      "groupName": "المجموعة",
+      "owner": "المالك",
+      "members": "الأعضاء",
+      "noData": "لا توجد مجموعات بعد."
+    }
+  },
+  "groups": {
+    "join": {
+      "title": "مجموعاتي",
+      "subtitle": "المجموعات التي انضممت إليها. لديك رابط دعوة؟ استخدمه أدناه.",
+      "searchPlaceholder": "ابحث عن المجموعات",
+      "request": "طلب الانضمام",
+      "requested": "الطلب قيد الانتظار",
+      "member": "عضو",
+      "leave": "مغادرة",
+      "cancelRequest": "إلغاء الطلب",
+      "empty": "لا توجد مجموعات متاحة للانضمام حاليًا.",
+      "owner": "المالك",
+      "members": "{count} عضو",
+      "myMemberships": "عضوياتي",
+      "noMemberships": "لم تنضم إلى أي مجموعة بعد.",
+      "loginRequired": "يرجى تسجيل الدخول للانضمام إلى مجموعة.",
+      "joinSuccess": "تم إرسال الطلب.",
+      "leaveSuccess": "لقد غادرت المجموعة.",
+      "statusPending": "قيد الانتظار",
+      "statusActive": "نشط",
+      "loadError": "تعذّر تحميل المجموعات.",
+      "typePrompt": "اكتب اسم المجموعة للعثور على مجموعة للانضمام إليها.",
+      "searchHint": "ابحث باسم المجموعة. يمكنك الانضمام فقط إلى مجموعة موجودة.",
+      "inviteTitle": "لديك دعوة؟",
+      "inviteHint": "الصق رابط الدعوة أو الرمز الذي شاركه مالك المجموعة.",
+      "invitePlaceholder": "الصق رابط الدعوة أو الرمز",
+      "joinViaInvite": "انضمام",
+      "joining": "جارٍ الانضمام...",
+      "inviteInvalid": "هذه الدعوة غير صالحة أو منتهية.",
+      "joinSuccessMsg": "لقد انضممت إلى المجموعة."
+    },
+    "becomeOwner": {
+      "title": "كن مالك مجموعة",
+      "subtitle": "قدّم طلبًا لإنشاء مجموعاتك وإدارتها. سيراجع المشرف العام طلبك.",
+      "messageLabel": "رسالة",
+      "messagePlaceholder": "أخبرنا لماذا ترغب في امتلاك مجموعة",
+      "submit": "إرسال الطلب",
+      "submitting": "جارٍ الإرسال...",
+      "success": "تم إرسال الطلب. سنراجعه قريبًا.",
+      "alreadyOwner": "أنت بالفعل مالك مجموعة.",
+      "pendingNotice": "طلبك قيد المراجعة.",
+      "approvedNotice": "تمت الموافقة على طلبك.",
+      "rejectedNotice": "تم رفض طلبك.",
+      "history": "طلباتك",
+      "status": "الحالة",
+      "submittedOn": "تاريخ الإرسال",
+      "reviewNote": "ملاحظة المراجع",
+      "loginRequired": "يرجى تسجيل الدخول لتقديم الطلب."
+    },
+    "manage": {
+      "title": "مجموعاتي",
+      "subtitle": "إنشاء مجموعاتك وإدارتها.",
+      "create": "إنشاء مجموعة",
+      "createTitle": "إنشاء مجموعة",
+      "nameLabel": "الاسم",
+      "namePlaceholder": "اسم المجموعة",
+      "descriptionLabel": "الوصف",
+      "descriptionPlaceholder": "وصف اختياري",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ...",
+      "empty": "لم تنشئ أي مجموعة بعد.",
+      "members": "الأعضاء",
+      "pending": "قيد الانتظار",
+      "manage": "إدارة",
+      "delete": "حذف",
+      "deleteConfirm": "حذف هذه المجموعة؟ لا يمكن التراجع.",
+      "noAccess": "ليس لديك إذن لإدارة المجموعات.",
+      "createSuccess": "تم إنشاء المجموعة.",
+      "loadError": "تعذّر تحميل المجموعات."
+    },
+    "members": {
+      "title": "الأعضاء",
+      "subtitle": "الأعضاء النشطون وطلبات الانضمام المعلّقة.",
+      "addTitle": "إضافة عضو",
+      "identifierLabel": "البريد الإلكتروني أو الهاتف",
+      "identifierPlaceholder": "user@example.com",
+      "add": "إضافة",
+      "adding": "جارٍ الإضافة...",
+      "activeTitle": "الأعضاء النشطون",
+      "requestsTitle": "الطلبات المعلّقة",
+      "accept": "قبول",
+      "reject": "رفض",
+      "remove": "إزالة",
+      "removeConfirm": "إزالة هذا العضو؟",
+      "emptyMembers": "لا يوجد أعضاء بعد.",
+      "emptyRequests": "لا توجد طلبات معلّقة.",
+      "back": "العودة إلى المجموعات",
+      "addSuccess": "تمت إضافة العضو.",
+      "loadError": "تعذّر تحميل الأعضاء.",
+      "notFound": "المجموعة غير موجودة.",
+      "joinDate": "تاريخ الانضمام",
+      "viewInsights": "عرض الإحصاءات",
+      "insightsTitle": "إحصاءات العضو",
+      "insightsTotal": "التسليمات",
+      "insightsAvg": "متوسط الدرجة",
+      "insightsBest": "أفضل درجة",
+      "insightsLast": "آخر نشاط",
+      "insightsRecent": "أحدث التسليمات",
+      "insightsNone": "لا توجد تسليمات بعد.",
+      "insightsLoadError": "تعذّر تحميل الإحصاءات.",
+      "never": "أبدًا"
+    },
+    "dashboard": {
+      "title": "لوحة المجموعة",
+      "subtitle": "النشاط عبر أعضاء مجموعتك.",
+      "groups": "المجموعات",
+      "members": "الأعضاء",
+      "submissions": "التسليمات",
+      "avgScore": "متوسط الدرجة",
+      "passing": "الناجحون",
+      "today": "اليوم",
+      "thisWeek": "هذا الأسبوع",
+      "trend": "التسليمات (آخر 30 يومًا)",
+      "submissionsTitle": "تسليمات الأعضاء",
+      "submissionsSubtitle": "تسليمات الاختبارات من أعضاء مجموعتك.",
+      "noSubmissions": "لا توجد تسليمات من أعضائك بعد.",
+      "searchPlaceholder": "ابحث عن عضو",
+      "noAccess": "ليس لديك إذن لعرض هذه اللوحة.",
+      "loadError": "تعذّر تحميل البيانات.",
+      "perGroupTrend": "التسليمات لكل مجموعة (آخر 30 يومًا)",
+      "noGroups": "أنشئ مجموعة لعرض النشاط هنا.",
+      "group": "المجموعة",
+      "filters": {
+        "group": "المجموعة",
+        "allGroups": "كل المجموعات",
+        "dateFrom": "من",
+        "dateTo": "إلى",
+        "minScore": "أدنى ٪",
+        "maxScore": "أعلى ٪",
+        "clear": "مسح عوامل التصفية"
+      },
+      "export": "تصدير المحدد",
+      "selectAll": "تحديد الكل",
+      "selected": "{count} محدد",
+      "noSelection": "حدّد صفوفًا للتصدير"
+    },
+    "stats": {
+      "title": "إحصاءات المجموعة",
+      "subtitle": "كيف تؤدي مجموعتك وأين موقعك.",
+      "back": "العودة إلى المجموعات",
+      "owner": "المالك",
+      "members": "الأعضاء",
+      "groupSection": "المجموعة",
+      "youSection": "أنت",
+      "totalSubmissions": "إجمالي التسليمات",
+      "groupAvg": "متوسط المجموعة",
+      "mySubmissions": "تسليماتي",
+      "myAvg": "متوسطي",
+      "myBest": "أفضل نتيجة لي",
+      "myRank": "ترتيبي",
+      "rankValue": "#{rank} من {total}",
+      "unranked": "غير مصنّف",
+      "view": "عرض الإحصاءات",
+      "loadError": "تعذّر تحميل الإحصاءات.",
+      "notMember": "أنت لست عضوًا نشطًا في هذه المجموعة."
+    },
+    "invite": {
+      "title": "دعوة مجموعة",
+      "subtitle": "تمت دعوتك للانضمام إلى هذه المجموعة.",
+      "join": "الانضمام للمجموعة",
+      "joining": "جارٍ الانضمام...",
+      "joined": "لقد انضممت إلى المجموعة.",
+      "alreadyMember": "أنت بالفعل عضو في هذه المجموعة.",
+      "isOwner": "أنت تملك هذه المجموعة.",
+      "owner": "المالك",
+      "members": "الأعضاء",
+      "invalid": "هذه الدعوة غير صالحة أو منتهية.",
+      "login": "سجّل الدخول للانضمام",
+      "viewGroups": "الذهاب إلى مجموعاتي",
+      "back": "رجوع"
+    },
+    "ownerInvite": {
+      "title": "رابط الدعوة",
+      "description": "شارك هذا الرابط لينضم الأعضاء إلى مجموعتك.",
+      "generate": "إنشاء رابط",
+      "regenerate": "إعادة إنشاء",
+      "copy": "نسخ",
+      "copied": "تم النسخ!",
+      "none": "لا يوجد رابط دعوة بعد. أنشئ رابطًا لبدء دعوة الأعضاء.",
+      "regenerateNote": "إعادة الإنشاء تُلغي الرابط السابق."
+    }
+  },
+  "groupApplications": {
+    "title": "طلبات مالكي المجموعات",
+    "subtitle": "مراجعة طلبات أن تصبح مالك مجموعة.",
+    "noAccess": "ليس لديك إذن لمراجعة الطلبات.",
+    "applicant": "مقدّم الطلب",
+    "message": "الرسالة",
+    "status": "الحالة",
+    "submitted": "تاريخ الإرسال",
+    "approve": "موافقة",
+    "reject": "رفض",
+    "approveConfirm": "الموافقة على هذا الطلب؟ سيصبح المستخدم مالك مجموعة.",
+    "rejectConfirm": "رفض هذا الطلب؟",
+    "reviewNoteLabel": "ملاحظة (اختياري)",
+    "empty": "لا توجد طلبات للمراجعة.",
+    "pending": "قيد الانتظار",
+    "approved": "مقبول",
+    "rejected": "مرفوض",
+    "filterAll": "الكل",
+    "approveSuccess": "تمت الموافقة على الطلب.",
+    "rejectSuccess": "تم رفض الطلب.",
+    "loadError": "تعذّر تحميل الطلبات.",
+    "noMessage": "لا توجد رسالة"
+  }
+}

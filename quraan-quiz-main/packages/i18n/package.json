@@ -1,0 +1,50 @@
+{
+  "name": "@workspace/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "echo 'No build needed - using source files directly'",
+    "build": "tsc -b -v && node -e \"const fs=require('fs');const path=require('path');const srcDir='src/dictionaries';const destDir='dist/dictionaries';fs.mkdirSync(destDir,{recursive:true});fs.readdirSync(srcDir).filter(f=>f.endsWith('.json')).forEach(f=>fs.copyFileSync(path.join(srcDir,f),path.join(destDir,f)))\"",
+    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\"",
+    "check-types": "tsc -p tsconfig.json --noEmit"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "./dist/**"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "src/*"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "require": "./src/index.ts"
+    },
+    "./dictionaries": {
+      "import": "./src/dictionaries/index.ts",
+      "require": "./src/dictionaries/index.ts"
+    },
+    "./types": {
+      "import": "./src/types/index.ts",
+      "require": "./src/types/index.ts"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "@workspace/eslint-config": "workspace:*",
+    "@workspace/typescript-config": "workspace:*",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@types/node": "^25.3.0"
+  }
+}

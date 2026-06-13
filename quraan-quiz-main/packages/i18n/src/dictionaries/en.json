@@ -1,0 +1,925 @@
+{
+  "meta": {
+    "title": "Mizan Alhofaz"
+  },
+  "brand": {
+    "name": "Mizan Alhofaz"
+  },
+  "navigation": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "login": "Login",
+    "signup": "Sign up",
+    "accountRole": "Role",
+    "logout": "Logout",
+    "loggingOut": "Logging out...",
+    "sessionLoading": "Checking session...",
+    "settings": "Settings",
+    "takeQuiz": "Take a Quiz",
+    "myQuizzes": "My Quizzes",
+    "submissions": "Submissions",
+    "analytics": "Analytics",
+    "becomeOwner": "Become a Group Owner",
+    "myGroups": "My Groups",
+    "groupSubmissions": "Group Submissions",
+    "groupApplications": "Group Applications",
+    "groupDashboard": "Group Dashboard",
+    "manageGroups": "Manage Groups",
+    "groupWorkspace": "Group Workspace"
+  },
+  "home": {
+    "eyebrow": "Monorepo Template",
+    "title": "Build faster with a ready-to-clone workspace",
+    "subtitle": "A clean Next.js + NestJS starter with shared packages, i18n, and auth scaffolding.",
+    "primaryCta": "Sign in",
+    "secondaryCta": "Go to dashboard",
+    "card": {
+      "title": "Template overview",
+      "description": "Replace this content with your product story.",
+      "placeholder": "Drop in screenshots or onboarding steps here."
+    },
+    "features": {
+      "auth": {
+        "title": "Auth ready",
+        "body": "JWT-based auth flow with refresh handling and middleware."
+      },
+      "i18n": {
+        "title": "i18n and RTL",
+        "body": "AR/EN locale routing with RTL support out of the box."
+      },
+      "api": {
+        "title": "API starter",
+        "body": "NestJS API with Mongo, Redis, validation, and Swagger."
+      }
+    }
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Use the demo credentials or connect your own auth provider.",
+    "signupTitle": "Create your account",
+    "signupSubtitle": "Join the Quran Quiz workspace with a new end-user account.",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Your name",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "+201234567890",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "identifierLabel": "Email or phone",
+    "identifierPlaceholder": "Email address or phone number",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Your password",
+    "confirmPasswordLabel": "Confirm password",
+    "confirmPasswordPlaceholder": "Re-enter your password",
+    "loginAction": "Sign in",
+    "signupAction": "Create account",
+    "loading": "Signing in...",
+    "signupLoading": "Creating account...",
+    "loginError": "Unable to sign in. Check your credentials.",
+    "signupError": "Unable to create your account. Check your details and try again.",
+    "accountExists": "An account with this email or phone number already exists. Please sign in instead.",
+    "passwordMismatch": "Passwords do not match.",
+    "noAccountPrompt": "Need an account?",
+    "haveAccountPrompt": "Already have an account?",
+    "forgotPassword": "Forgot password?",
+    "forgotPasswordTitle": "Reset your password",
+    "forgotPasswordSubtitle": "Enter your email and we'll send you a reset link.",
+    "forgotPasswordAction": "Send reset link",
+    "forgotPasswordLoading": "Sending...",
+    "forgotPasswordSuccess": "Check your email — a reset link is on its way.",
+    "forgotPasswordError": "Unable to send reset link. Please try again.",
+    "resetPasswordTitle": "Choose a new password",
+    "resetPasswordSubtitle": "Enter and confirm your new password below.",
+    "newPasswordLabel": "New password",
+    "newPasswordPlaceholder": "At least 8 characters",
+    "confirmNewPasswordLabel": "Confirm new password",
+    "resetPasswordAction": "Reset password",
+    "resetPasswordLoading": "Updating...",
+    "resetPasswordSuccess": "Password updated! You can now sign in.",
+    "resetPasswordError": "This link is invalid or has expired. Please request a new one.",
+    "rateLimited": "Too many attempts. Please wait {minutes} minute(s) before trying again.",
+    "backToLogin": "Back to sign in",
+    "orContinueWith": "or continue with",
+    "googleSignIn": "Continue with Google",
+    "googleError": "Google sign-in failed. Please try again."
+  },
+  "theme": {
+    "toggleTheme": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Protected area for authenticated users.",
+    "card": {
+      "title": "Next steps",
+      "body": "Replace this card with your modules, metrics, or navigation."
+    },
+    "iamCard": {
+      "title": "IAM Workspace",
+      "body": "Manage users, roles, and capabilities from one place.",
+      "action": "Open IAM"
+    },
+    "questionBankCard": {
+      "title": "Question Bank",
+      "body": "Manage questions, reference types, and Quran-based filters.",
+      "action": "Open Question Bank"
+    }
+  },
+  "iam": {
+    "title": "Identity and Access Management",
+    "subtitle": "Manage users, roles, and capabilities.",
+    "noAccess": "You do not have permission to view IAM data.",
+    "loading": "Loading data...",
+    "empty": "No records found.",
+    "searchPlaceholder": "Search by keyword",
+    "tabs": {
+      "users": "Users",
+      "roles": "Roles",
+      "capabilities": "Capabilities",
+      "groups": "Groups"
+    },
+    "actions": {
+      "create": "Create",
+      "edit": "Edit",
+      "save": "Save",
+      "saving": "Saving...",
+      "delete": "Delete",
+      "deleting": "Deleting...",
+      "restore": "Restore",
+      "resetPassword": "Reset Password",
+      "cancel": "Cancel"
+    },
+    "pagination": {
+      "page": "Page",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "errors": {
+      "load": "Unable to load data.",
+      "save": "Unable to save changes.",
+      "delete": "Unable to delete record.",
+      "restore": "Unable to restore user."
+    },
+    "users": {
+      "title": "Users",
+      "subtitle": "Manage system users and their role assignments.",
+      "createAction": "Create user",
+      "createTitle": "Create user",
+      "createDescription": "Fill user details and assign a role.",
+      "editTitle": "Edit user",
+      "editDescription": "Update user profile, role, and status.",
+      "deleteTitle": "Delete user",
+      "deleteDescription": "Are you sure you want to permanently delete",
+      "resetPasswordTitle": "Reset Password",
+      "resetPasswordDescription": "Set a new password for",
+      "resetPasswordPlaceholder": "New password",
+      "passwordPolicy": "Min 6 characters — must include at least one letter and one number.",
+      "recentlyDeletedTitle": "Recently deleted users",
+      "recentlyDeletedBody": "You can quickly restore recently deleted users.",
+      "confirmDelete": "Are you sure you want to delete this user?",
+      "columns": {
+        "name": "Name",
+        "phone": "Phone",
+        "email": "Email",
+        "country": "Country",
+        "role": "Role",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "filters": {
+        "allRoles": "All roles",
+        "allStatuses": "All statuses",
+        "countryPlaceholder": "Country (e.g. EG)"
+      },
+      "form": {
+        "name": "Name",
+        "phone": "Phone",
+        "email": "Email",
+        "password": "Password",
+        "newPassword": "New Password",
+        "role": "Role",
+        "phoneRequired": "Phone number is required.",
+        "rolePlaceholder": "Select a role",
+        "isActive": "Active account",
+        "city": "City",
+        "district": "District",
+        "street": "Street",
+        "building": "Building",
+        "floor": "Floor",
+        "apartment": "Apartment",
+        "landmark": "Landmark"
+      }
+    },
+    "roles": {
+      "title": "Roles",
+      "subtitle": "Create and maintain role-based permissions.",
+      "createAction": "Create role",
+      "createTitle": "Create role",
+      "createDescription": "Define role identity and granted capabilities.",
+      "editTitle": "Edit role",
+      "editDescription": "Update role details and permissions.",
+      "confirmDelete": "Are you sure you want to delete this role?",
+      "columns": {
+        "name": "Name",
+        "slug": "Slug",
+        "capabilities": "Capabilities",
+        "removable": "Removable",
+        "actions": "Actions"
+      },
+      "removable": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "form": {
+        "name": "Name",
+        "slug": "Slug",
+        "description": "Description",
+        "capabilities": "Capabilities"
+      }
+    },
+    "capabilities": {
+      "title": "Capabilities",
+      "subtitle": "Review and maintain capability definitions.",
+      "editTitle": "Edit capability",
+      "editDescription": "Update the selected capability details.",
+      "confirmDelete": "Are you sure you want to delete this capability?",
+      "columns": {
+        "name": "Name",
+        "slug": "Slug",
+        "removable": "Removable",
+        "actions": "Actions"
+      },
+      "removable": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "form": {
+        "name": "Name",
+        "slug": "Slug",
+        "description": "Description"
+      }
+    },
+    "groups": {
+      "title": "Groups",
+      "subtitle": "View and manage all groups across owners.",
+      "columns": {
+        "name": "Name",
+        "owner": "Owner",
+        "members": "Members",
+        "pending": "Pending",
+        "created": "Created",
+        "actions": "Actions"
+      },
+      "confirmDelete": "Delete this group? Members and pending requests will be removed."
+    }
+  },
+  "questionBank": {
+    "title": "Question Bank",
+    "subtitle": "Manage question types and bilingual questions with Quran-based filters.",
+    "noAccess": "You do not have permission to view question bank data.",
+    "loading": "Loading data...",
+    "empty": "No records found.",
+    "searchPlaceholder": "Search by keyword",
+    "tabs": {
+      "questions": "Questions",
+      "questionTypes": "Question Categories"
+    },
+    "errors": {
+      "completeChain": "Complete the question type, level, and Quran reference selections first.",
+      "bilingualRequired": "Arabic and English values are required for all text fields.",
+      "selectSurahAndQuarter": "Select a surah and the quarter it belongs to.",
+      "selectSurahOrPart": "Select at least a part or a surah.",
+      "yesNoNeedsAnswer": "Choose Yes or No as the correct answer.",
+      "multiChoiceNeedsTwoCorrect": "Mark at least two correct options.",
+      "multiChoiceOptionsRange": "Multi-choice questions need between 2 and 6 options.",
+      "singleChoiceOptionsRange": "Single-choice questions need between 2 and 4 options.",
+      "singleChoiceNeedsAnswer": "Pick which option is the correct answer."
+    },
+    "questionTypes": {
+      "title": "Question Categories",
+      "subtitle": "Maintain the allowed question category labels used by the question bank.",
+      "createAction": "Create question category",
+      "createTitle": "Create question category",
+      "createDescription": "Provide Arabic and English labels for the new question category.",
+      "editTitle": "Edit question category",
+      "editDescription": "Update the Arabic and English labels for this question category.",
+      "confirmDelete": "Are you sure you want to delete this question category?",
+      "columns": {
+        "arabicName": "Arabic name",
+        "englishName": "English name",
+        "actions": "Actions"
+      },
+      "form": {
+        "arabicName": "Arabic name",
+        "englishName": "English name"
+      }
+    },
+    "questions": {
+      "title": "Questions",
+      "subtitle": "Create, edit, filter, soft-delete, and restore question bank entries.",
+      "totalCount": "{count} questions match the current filters",
+      "createAction": "Create question",
+      "createTitle": "Create question",
+      "createDescription": "Select the question type and Quran reference, then fill the bilingual question details.",
+      "editTitle": "Edit question",
+      "editDescription": "Update the question metadata, content, options, and correct answer.",
+      "deletedTitle": "Deleted questions",
+      "deletedBody": "Restore recently deleted questions from here.",
+      "confirmDelete": "Are you sure you want to delete this question?",
+      "system": "System",
+      "export": "Export CSV",
+      "exporting": "Exporting...",
+      "import": "Import CSV",
+      "downloadTemplate": "Download template",
+      "importTitle": "Import questions",
+      "importDescription": "Upload a CSV file (use the template). Each row becomes a new question; invalid rows are reported below.",
+      "importSelectFile": "Choose CSV file",
+      "importSubmit": "Import",
+      "importing": "Importing...",
+      "importNoRows": "No rows found in the file.",
+      "importResult": "{created} created, {failed} failed.",
+      "importRowError": "Row {row}: {error}",
+      "columns": {
+        "serialNumber": "Serial",
+        "questionType": "Question Category",
+        "level": "Level",
+        "format": "Question Type",
+        "reference": "Reference",
+        "question": "Question",
+        "correctAnswer": "Correct answer",
+        "createdAt": "Created",
+        "createdBy": "Created by",
+        "actions": "Actions"
+      },
+      "levels": {
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard"
+      },
+      "filters": {
+        "allQuestionTypes": "All categories",
+        "allFormats": "All question types",
+        "allLevels": "All levels",
+        "allParts": "All parts",
+        "allHizbs": "All hizbs",
+        "allQuarters": "All quarters",
+        "allSurahs": "All surahs"
+      },
+      "form": {
+        "questionType": "Question Category",
+        "questionTypePlaceholder": "Select question category",
+        "level": "Level",
+        "levelPlaceholder": "Select level",
+        "format": "Question Type",
+        "formatPlaceholder": "Select question type",
+        "formats": {
+          "yes_no": "Yes / No",
+          "single_choice": "Single choice (2-4 options)",
+          "multi_choice": "Multi choice (2-6 options)"
+        },
+        "part": "Part",
+        "partPlaceholder": "Select part",
+        "hizb": "Hizb",
+        "hizbPlaceholder": "Select hizb",
+        "quarter": "Quarter",
+        "quarterPlaceholder": "Select quarter",
+        "surah": "Surah",
+        "surahPlaceholder": "Select surah",
+        "selectionHelp": "Pick any field to start — part, hizb, quarter, or surah. The other fields filter automatically and a single match auto-fills.",
+        "serialNumber": "Serial number",
+        "questionArabic": "Question text (Arabic)",
+        "questionEnglish": "Question text (English)",
+        "optionArabic": "Option (Arabic)",
+        "optionEnglish": "Option (English)",
+        "correctAnswer": "Correct answer",
+        "correctAnswerPlaceholder": "Select the correct option",
+        "correctAnswerYesNo": "Correct answer (statement is...)",
+        "correctAnswerMulti": "Correct answers (mark all that apply)",
+        "yes": "Yes",
+        "no": "No",
+        "addOption": "Add option",
+        "removeOption": "Remove",
+        "optionNumber": "Option {number}",
+        "answersLabel": "Answer"
+      }
+    }
+  },
+  "settings": {
+    "title": "General Settings",
+    "subtitle": "Configure app-wide options that affect end-user experiences.",
+    "noAccess": "You do not have permission to view general settings.",
+    "loading": "Loading settings...",
+    "loadError": "Unable to load settings.",
+    "saveSuccess": "Settings saved.",
+    "saveError": "Unable to save settings.",
+    "save": "Save changes",
+    "saving": "Saving...",
+    "quizExperience": {
+      "title": "Quiz Experience",
+      "description": "Control how questions are presented to users during a quiz."
+    },
+    "questionTime": {
+      "label": "Time per question (seconds)",
+      "helper": "Set to 0 to disable the timer. Maximum 300 seconds."
+    },
+    "allowGoBack": {
+      "label": "Allow going back to previous questions",
+      "description": "When enabled, users can navigate back to change their previous answers."
+    },
+    "filtersSection": {
+      "title": "Allowed quiz filters",
+      "description": "Toggle which filters end users see when starting a quiz.",
+      "toggleAllLabel": "Enable all filters"
+    },
+    "filters": {
+      "questionType": {
+        "label": "Question type",
+        "description": "Filter quizzes by topic (Tafsir, Tajweed, etc.)."
+      },
+      "level": {
+        "label": "Level",
+        "description": "Filter quizzes by difficulty level."
+      },
+      "part": {
+        "label": "Part",
+        "description": "Filter quizzes by Quran part (juz)."
+      },
+      "hizb": {
+        "label": "Hizb",
+        "description": "Filter quizzes by hizb."
+      },
+      "quarter": {
+        "label": "Quarter",
+        "description": "Filter quizzes by hizb quarter."
+      },
+      "surah": {
+        "label": "Surah",
+        "description": "Filter quizzes by surah."
+      }
+    },
+    "quizSection": {
+      "title": "Quiz configuration",
+      "description": "Configure quiz defaults and control how questions are presented to users."
+    },
+    "questionCount": {
+      "label": "Questions per quiz",
+      "helper": "Allowed range: {min} – {max}."
+    },
+    "groupSection": {
+      "title": "Group settings",
+      "description": "Limits applied to groups, owners, and members."
+    },
+    "maxMembersPerGroup": {
+      "label": "Max members per group",
+      "helper": "Maximum active members allowed in a single group ({min}-{max})."
+    },
+    "maxGroupsPerOwner": {
+      "label": "Max groups per owner",
+      "helper": "Maximum groups a single group owner can create ({min}-{max})."
+    },
+    "maxGroupsPerEndUser": {
+      "label": "Max groups per end user",
+      "helper": "Maximum groups a single end user can join ({min}-{max})."
+    }
+  },
+  "quiz": {
+    "filtersPage": {
+      "title": "Build your quiz",
+      "subtitle": "Pick the surahs, parts, and topics you want to practice. Leave a section empty to include everything.",
+      "previewLabel": "Questions matching",
+      "previewLoading": "Counting...",
+      "previewZero": "No questions match these filters yet.",
+      "previewWarning": "Only {count} questions match — your quiz will be shorter than usual.",
+      "startAction": "Start quiz",
+      "starting": "Starting...",
+      "resumeBanner": "You have a quiz in progress.",
+      "resumeAction": "Resume",
+      "discardAction": "Start fresh",
+      "groups": {
+        "questionType": "Topics",
+        "level": "Difficulty",
+        "part": "Parts (Juz)",
+        "hizb": "Hizb",
+        "quarter": "Quarter (Rub')",
+        "surah": "Surah"
+      },
+      "levels": {
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard"
+      },
+      "selected": "{count} selected",
+      "clear": "Clear",
+      "selectAll": "Select All",
+      "loadError": "Unable to load quiz settings.",
+      "startError": "Unable to start the quiz."
+    },
+    "play": {
+      "loading": "Loading your quiz...",
+      "loadError": "Unable to load this quiz attempt.",
+      "questionPosition": "Question {current} of {total}",
+      "page": "Page {current} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "submit": "Submit",
+      "submitting": "Submitting...",
+      "yes": "Yes",
+      "no": "No",
+      "saveError": "Unable to save your answer."
+    },
+    "submitConfirm": {
+      "title": "Submit your quiz?",
+      "description": "Once you submit, your answers will be graded and you can review the results.",
+      "unanswered": "You still have {count} unanswered questions.",
+      "confirm": "Submit",
+      "cancel": "Cancel"
+    },
+    "authPrompt": {
+      "signupTitle": "Save your result",
+      "signupSubtitle": "Create a quick account to view and revisit your quiz.",
+      "loginTitle": "Welcome back",
+      "loginSubtitle": "Log in to record this quiz against your account.",
+      "switchToLogin": "Already have an account? Sign in",
+      "switchToSignup": "New here? Create an account",
+      "phoneTaken": "This phone is already registered. Please sign in.",
+      "accountExists": "This email or phone number is already registered. Please sign in.",
+      "loginFailed": "Unable to sign in with these credentials.",
+      "registerFailed": "Unable to create your account.",
+      "submitting": "Submitting..."
+    },
+    "result": {
+      "title": "Quiz result",
+      "scoreLabel": "Score",
+      "percentageLabel": "Percentage",
+      "correctTag": "Correct",
+      "incorrectTag": "Incorrect",
+      "unansweredTag": "Unanswered",
+      "yourAnswer": "Your answer",
+      "correctAnswer": "Correct answer",
+      "noAnswer": "No answer recorded",
+      "correctOptionMark": "Correct",
+      "yourPickMark": "Your pick",
+      "viewMyQuizzes": "View my quizzes",
+      "takeAnother": "Take another quiz",
+      "saveResult": "Save my result",
+      "saveDialog": {
+        "title": "Save your result",
+        "description": "Create a free account or log in to save this quiz result to your profile and track your progress.",
+        "loginOrRegister": "Login or Register",
+        "skip": "Continue without saving"
+      }
+    }
+  },
+  "myQuizzes": {
+    "title": "My Quizzes",
+    "subtitle": "Review every quiz you have submitted.",
+    "empty": "You haven't taken a quiz yet.",
+    "takeOne": "Take your first quiz",
+    "loading": "Loading your quizzes...",
+    "loadError": "Unable to load your quizzes.",
+    "columns": {
+      "date": "Date",
+      "score": "Score",
+      "percentage": "Percentage",
+      "filters": "Filters",
+      "actions": "Actions"
+    },
+    "view": "View",
+    "scoreFormat": "{score} / {total}"
+  },
+  "submissions": {
+    "title": "Submissions",
+    "subtitle": "Review every quiz submission across users.",
+    "noAccess": "You do not have permission to view submissions.",
+    "loading": "Loading submissions...",
+    "loadError": "Unable to load submissions.",
+    "empty": "No submissions match your filters.",
+    "filters": {
+      "userSearchLabel": "Search user",
+      "userSearchPlaceholder": "Name or phone",
+      "dateFromLabel": "From",
+      "dateToLabel": "To",
+      "minPercentageLabel": "Min %",
+      "maxPercentageLabel": "Max %",
+      "clear": "Clear filters"
+    },
+    "columns": {
+      "user": "User",
+      "date": "Date",
+      "filters": "Filters",
+      "score": "Score",
+      "percentage": "%",
+      "actions": "Actions"
+    },
+    "view": "View",
+    "anonymous": "Unknown user",
+    "scoreFormat": "{score} / {total}",
+    "selectAll": "Select all",
+    "selected": "{count} selected",
+    "export": "Export selected"
+  },
+  "footer": {
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "tagline": "Template for product teams",
+    "rights": "(c) {year} Mizan Alhofaz. All rights reserved."
+  },
+  "common": {
+    "optional": "optional"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "overview": {
+      "title": "Overview",
+      "totalUsers": "Total Users",
+      "activeUsers": "Active Users",
+      "newToday": "New Today",
+      "newThisWeek": "New This Week",
+      "totalSubmissions": "Total Submissions",
+      "submissionsToday": "Today",
+      "submissionsThisWeek": "This Week",
+      "avgScore": "Avg. Score",
+      "passRate": "Pass Rate",
+      "totalQuestions": "Total Questions",
+      "dailyLogins": "Login Activity (last 30 days)",
+      "dailyVisits": "Website Visits (last 30 days)",
+      "visits": "Visits",
+      "usersByCountry": "Registered Users by Country",
+      "visitsByCountry": "Top Visits by Country (30 days)",
+      "newUsersThisWeek": "New Users This Week",
+      "week": "Week",
+      "logins": "Logins",
+      "dailyQuestions": "New Questions (last 30 days)",
+      "questions": "Questions"
+    },
+    "submissions": {
+      "title": "Submissions",
+      "dailyTrend": "Daily Submissions (30 days)",
+      "scoreDistribution": "Score Distribution",
+      "topUsers": "Top Users by Submissions",
+      "count": "Count",
+      "avgScore": "Avg. Score",
+      "name": "Name",
+      "email": "Email",
+      "country": "Country",
+      "submissions": "Submissions"
+    },
+    "users": {
+      "title": "Users",
+      "dailyRegistrations": "New Users per Day (30 days)",
+      "topCountries": "Top Countries",
+      "authMethods": "Auth Methods",
+      "authMethodsDaily": "Auth Methods (last 30 days)",
+      "noRegistrations": "No registrations in this period",
+      "activeVsInactive": "Active vs Inactive",
+      "roleDistribution": "Role Distribution",
+      "google": "Google",
+      "credentials": "Email / Password",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "questions": {
+      "title": "Questions",
+      "byLevel": "By Level",
+      "byFormat": "By Question Type",
+      "byQuestionType": "By Question Category",
+      "byPart": "By Part (Juz)",
+      "bySurah": "By Surah",
+      "count": "Count",
+      "topCreators": "Top Question Creators",
+      "questionsCreated": "Questions",
+      "dailyQuestionsTitle": "New Questions per Day (last 90 days)"
+    },
+    "groups": {
+      "title": "Groups",
+      "totalGroups": "Total groups",
+      "activeMembers": "Active memberships",
+      "pendingRequests": "Pending requests",
+      "owners": "Group owners",
+      "avgMembers": "Avg. members / group",
+      "dailyGroups": "Groups created (last 30 days)",
+      "membershipStatus": "Memberships by status",
+      "active": "Active",
+      "pending": "Pending",
+      "topGroups": "Top groups by members",
+      "membersDistribution": "Members per group",
+      "applications": "Owner applications by status",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "groupName": "Group",
+      "owner": "Owner",
+      "members": "Members",
+      "noData": "No groups yet."
+    }
+  },
+  "groups": {
+    "join": {
+      "title": "My Groups",
+      "subtitle": "Groups you've joined. Have an invitation link? Redeem it below.",
+      "searchPlaceholder": "Search groups",
+      "request": "Request to join",
+      "requested": "Request pending",
+      "member": "Member",
+      "leave": "Leave",
+      "cancelRequest": "Cancel request",
+      "empty": "No groups available to join right now.",
+      "owner": "Owner",
+      "members": "{count} members",
+      "myMemberships": "My memberships",
+      "noMemberships": "You haven't joined any groups yet.",
+      "loginRequired": "Please log in to join a group.",
+      "joinSuccess": "Request submitted.",
+      "leaveSuccess": "You left the group.",
+      "statusPending": "Pending",
+      "statusActive": "Active",
+      "loadError": "Unable to load groups.",
+      "typePrompt": "Type a group name to find a group to join.",
+      "searchHint": "Search by group name. You can only join a group that exists.",
+      "inviteTitle": "Have an invitation?",
+      "inviteHint": "Paste the invitation link or code shared by a group owner.",
+      "invitePlaceholder": "Paste invitation link or code",
+      "joinViaInvite": "Join",
+      "joining": "Joining...",
+      "inviteInvalid": "This invitation is invalid or expired.",
+      "joinSuccessMsg": "You have joined the group."
+    },
+    "becomeOwner": {
+      "title": "Become a Group Owner",
+      "subtitle": "Apply to create and manage your own groups. A super admin will review your request.",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Tell us why you'd like to own a group",
+      "submit": "Submit application",
+      "submitting": "Submitting...",
+      "success": "Application submitted. We'll review it soon.",
+      "alreadyOwner": "You are already a group owner.",
+      "pendingNotice": "Your application is pending review.",
+      "approvedNotice": "Your application was approved.",
+      "rejectedNotice": "Your application was rejected.",
+      "history": "Your applications",
+      "status": "Status",
+      "submittedOn": "Submitted",
+      "reviewNote": "Reviewer note",
+      "loginRequired": "Please log in to apply."
+    },
+    "manage": {
+      "title": "My Groups",
+      "subtitle": "Create and manage your groups.",
+      "create": "Create group",
+      "createTitle": "Create a group",
+      "nameLabel": "Name",
+      "namePlaceholder": "Group name",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Optional description",
+      "save": "Save",
+      "saving": "Saving...",
+      "empty": "You haven't created any groups yet.",
+      "members": "Members",
+      "pending": "Pending",
+      "manage": "Manage",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this group? This cannot be undone.",
+      "noAccess": "You do not have permission to manage groups.",
+      "createSuccess": "Group created.",
+      "loadError": "Unable to load groups."
+    },
+    "members": {
+      "title": "Members",
+      "subtitle": "Active members and pending join requests.",
+      "addTitle": "Add a member",
+      "identifierLabel": "Email or phone",
+      "identifierPlaceholder": "user@example.com",
+      "add": "Add",
+      "adding": "Adding...",
+      "activeTitle": "Active members",
+      "requestsTitle": "Pending requests",
+      "accept": "Accept",
+      "reject": "Reject",
+      "remove": "Remove",
+      "removeConfirm": "Remove this member?",
+      "emptyMembers": "No members yet.",
+      "emptyRequests": "No pending requests.",
+      "back": "Back to groups",
+      "addSuccess": "Member added.",
+      "loadError": "Unable to load members.",
+      "notFound": "Group not found.",
+      "joinDate": "Joined",
+      "viewInsights": "View insights",
+      "insightsTitle": "Member insights",
+      "insightsTotal": "Submissions",
+      "insightsAvg": "Avg. score",
+      "insightsBest": "Best score",
+      "insightsLast": "Last active",
+      "insightsRecent": "Recent submissions",
+      "insightsNone": "No submissions yet.",
+      "insightsLoadError": "Unable to load insights.",
+      "never": "Never"
+    },
+    "dashboard": {
+      "title": "Group Dashboard",
+      "subtitle": "Activity across your group members.",
+      "groups": "Groups",
+      "members": "Members",
+      "submissions": "Submissions",
+      "avgScore": "Avg. score",
+      "passing": "Passing",
+      "today": "Today",
+      "thisWeek": "This week",
+      "trend": "Submissions (last 30 days)",
+      "submissionsTitle": "Member submissions",
+      "submissionsSubtitle": "Quiz submissions from your group members.",
+      "noSubmissions": "No submissions from your members yet.",
+      "searchPlaceholder": "Search member",
+      "noAccess": "You do not have permission to view this dashboard.",
+      "loadError": "Unable to load data.",
+      "perGroupTrend": "Submissions per group (last 30 days)",
+      "noGroups": "Create a group to see activity here.",
+      "group": "Group",
+      "filters": {
+        "group": "Group",
+        "allGroups": "All groups",
+        "dateFrom": "From",
+        "dateTo": "To",
+        "minScore": "Min %",
+        "maxScore": "Max %",
+        "clear": "Clear filters"
+      },
+      "export": "Export selected",
+      "selectAll": "Select all",
+      "selected": "{count} selected",
+      "noSelection": "Select rows to export"
+    },
+    "stats": {
+      "title": "Group statistics",
+      "subtitle": "How your group is doing and where you stand.",
+      "back": "Back to groups",
+      "owner": "Owner",
+      "members": "Members",
+      "groupSection": "Group",
+      "youSection": "You",
+      "totalSubmissions": "Total submissions",
+      "groupAvg": "Group average",
+      "mySubmissions": "My submissions",
+      "myAvg": "My average",
+      "myBest": "My best",
+      "myRank": "My rank",
+      "rankValue": "#{rank} of {total}",
+      "unranked": "Unranked",
+      "view": "View statistics",
+      "loadError": "Unable to load statistics.",
+      "notMember": "You are not an active member of this group."
+    },
+    "invite": {
+      "title": "Group invitation",
+      "subtitle": "You've been invited to join this group.",
+      "join": "Join group",
+      "joining": "Joining...",
+      "joined": "You joined the group.",
+      "alreadyMember": "You are already a member of this group.",
+      "isOwner": "You own this group.",
+      "owner": "Owner",
+      "members": "Members",
+      "invalid": "This invitation is invalid or expired.",
+      "login": "Log in to join",
+      "viewGroups": "Go to my groups",
+      "back": "Back"
+    },
+    "ownerInvite": {
+      "title": "Invite link",
+      "description": "Share this link so members can join your group.",
+      "generate": "Generate link",
+      "regenerate": "Regenerate",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "none": "No invite link yet. Generate one to start inviting members.",
+      "regenerateNote": "Regenerating invalidates the previous link."
+    }
+  },
+  "groupApplications": {
+    "title": "Group Owner Applications",
+    "subtitle": "Review requests to become a group owner.",
+    "noAccess": "You do not have permission to review applications.",
+    "applicant": "Applicant",
+    "message": "Message",
+    "status": "Status",
+    "submitted": "Submitted",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approveConfirm": "Approve this application? The user becomes a group owner.",
+    "rejectConfirm": "Reject this application?",
+    "reviewNoteLabel": "Note (optional)",
+    "empty": "No applications to review.",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "filterAll": "All",
+    "approveSuccess": "Application approved.",
+    "rejectSuccess": "Application rejected.",
+    "loadError": "Unable to load applications.",
+    "noMessage": "No message"
+  }
+}
